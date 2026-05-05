@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Расчёт объекта">
+    <meta name="theme-color" content="#1BADA8">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon.png">
+    <title>EtaLon Bricks — Расчёт объекта</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --teal:        #1BADA8;
+            --teal-dark:   #158F8B;
+            --teal-light:  #E6F7F6;
+            --teal-glow:   rgba(27,173,168,0.18);
+            --gray:        #5C6672;
+            --gray-mid:    #4D4D4F;
+            --gray-light:  #F2F4F6;
+            --gray-border: #DDE2E8;
+            --text:        #1A2332;
+            --text-muted:  #7A8799;
+            --white:       #FFFFFF;
+            --shadow:      0 4px 24px rgba(27,173,168,0.10);
+            --shadow-card: 0 2px 12px rgba(0,0,0,0.07);
+            --radius:      14px;
+            --radius-sm:   8px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #EBF8F7 0%, #F5F7FA 50%, #EBF1F8 100%);
+            min-height: 100vh;
+            padding: 24px 16px 60px;
+            color: var(--text);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            max-width: 820px;
+            margin: 0 auto 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-wrap {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 18px 36px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-border);
+        }
+
+        .logo-svg { display: block; height: 52px; width: auto; }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--teal);
+            background: var(--teal-light);
+            padding: 5px 16px;
+            border-radius: 20px;
+        }
+
+        /* ===== CONTAINER ===== */
+        .wrap {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* ===== CARD ===== */
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            border: 1px solid var(--gray-border);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            transition: box-shadow 0.2s;
+        }
+
+        .card:hover { box-shadow: 0 6px 28px rgba(27,173,168,0.12); }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 20px 14px;
+            border-bottom: 1px solid var(--gray-border);
+            background: linear-gradient(90deg, var(--teal-light), #FAFCFC);
+        }
+
+        .card-icon {
+            width: 34px;
+            height: 34px;
+            background: var(--teal);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .card-icon svg { width: 18px; height: 18px; fill: white; }
+
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text);
+            letter-spacing: 0.02em;
+        }
+
+        .card-body { padding: 20px; }
+
+        /* ===== GRID ===== */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+
+        /* ===== FORM ===== */
+        .field { display: flex; flex-direction: column; gap: 6px; }
+
+        label.fl {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid var(--gray-border);
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            color: var(--text);
+            background: var(--gray-light);
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+            -webkit-appearance: none;
+        }
+
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: var(--teal);
+            background: var(--white);
+            box-shadow: 0 0 0 3px var(--teal-glow);
+        }
+
+        /* ===== RADIO PILLS ===== */
+        .radio-pills {
+            display: flex;
+            background: var(--gray-light);
+            border-radius: var(--radius-sm);
+            padding: 3px;
+            border: 1.5px solid var(--gray-border);
+        }
+
+        .radio-pill { display: none; }
+
+        .radio-pill-label {
+            flex: 1;
+            padding: 9px 10px;
+            border-radius: 6px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            user-select: none;
+        }
+
+        .radio-pill:checked + .radio-pill-label {
+            background: var(--teal);
+            color: white;
+            box-shadow: 0 2px 8px rgba(27,173,168,0.35);
+        }
+
+        /* ===== TOGGLE ===== */
+        .toggle-group { display: flex; flex-direction: column; gap: 10px; }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 14px;
+            background: var(--gray-light);
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--gray-border);
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .toggle-row:hover { border-color: var(--teal); background: var(--teal-light); }
+        .toggle-label { font-size: 14px; font-weight: 500; color: var(--text); user-select: none; }
+
+        .toggle-switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+
+        .toggle-track {
+            position: absolute;
+            inset: 0;
+            background: var(--gray-border);
+            border-radius: 12px;
+            transition: background 0.25s;
+            cursor: pointer;
+        }
+
+        .toggle-track::after {
+            content: '';
+            position: absolute;
+            left: 3px; top: 3px;
+            width: 18px; height: 18px;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+            transition: transform 0.25s;
+        }
+
+        .toggle-switch input:checked + .toggle-track { background: var(--teal); }
+        .toggle-switch input:checked + .toggle-track::after { transform: translateX(20px); }
+
+        /* ===== SECTION DIVIDER ===== */
+        .sec-div {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 18px 0 12px;
+        }
+
+        .sec-div-line { flex: 1; height: 1px; background: var(--gray-border); }
+
+        .sec-div-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            white-space: nowrap;
+        }
+
+        /* ===== FLOOR CARD ===== */
+        .floor-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            border: 1px solid var(--gray-border);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            margin-bottom: 0;
+        }
+
+        .floor-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            background: linear-gradient(90deg, #F0F9F8, #FAFAFA);
+            border-bottom: 1px solid var(--gray-border);
+        }
+
+        .floor-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .floor-badge {
+            background: var(--teal);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            letter-spacing: 0.05em;
+        }
+
+        .floor-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .floor-body { padding: 20px; }
+
+        /* ===== OPENING ROW ===== */
+        .opening-row {
+            display: flex;
+            gap: 8px;
+            align-items: flex-end;
+            margin-top: 8px;
+            padding: 12px;
+            background: var(--gray-light);
+            border: 1.5px dashed var(--gray-border);
+            border-radius: var(--radius-sm);
+            transition: border-color 0.2s;
+        }
+
+        .opening-row:hover { border-color: var(--teal); }
+
+        .opening-type-tag {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 4px;
+        }
+
+        .op-outer { color: var(--teal-dark); }
+        .op-inner { color: var(--gray); }
+        .op-part  { color: var(--text-muted); }
+
+        .op-inputs { display: flex; gap: 6px; flex: 2; flex-direction: column; }
+        .op-inputs-row { display: flex; gap: 6px; }
+        .op-inputs input { font-size: 13px; padding: 9px 10px; }
+
+        .op-qty-wrap { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+        .op-qty-wrap input { font-size: 13px; padding: 9px 10px; }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn:active { transform: scale(0.97); }
+
+        .btn-teal { background: var(--teal); color: white; box-shadow: 0 2px 10px rgba(27,173,168,0.3); }
+        .btn-teal:hover { background: var(--teal-dark); }
+
+        .btn-gray { background: var(--gray-mid); color: white; }
+        .btn-gray:hover { background: #3a3a3c; }
+
+        .btn-outline { background: transparent; color: var(--teal); border: 1.5px solid var(--teal); }
+        .btn-outline:hover { background: var(--teal-light); }
+
+        .btn-danger { background: #ff4d4f; color: white; }
+        .btn-danger:hover { background: #d93636; }
+
+        .btn-sm { padding: 7px 12px; font-size: 12px; }
+        .btn-lg { width: 100%; padding: 16px; font-size: 16px; letter-spacing: 0.06em; border-radius: var(--radius); margin-top: 8px; }
+
+        .btn-wa {
+            background: linear-gradient(135deg, #25D366, #1ebe57);
+            color: white;
+            width: 100%;
+            padding: 16px;
+            font-size: 15px;
+            border-radius: var(--radius);
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+        }
+
+        .btn-wa:hover { box-shadow: 0 6px 24px rgba(37,211,102,0.45); }
+        .btn-wa:active { transform: scale(0.98); }
+
+        .floor-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+
+        /* ===== HINT TEXT ===== */
+        .hint { font-size: 12px; color: var(--text-muted); margin-top: 5px; line-height: 1.5; }
+
+        /* ===== RESULTS ===== */
+        .results-panel { display: flex; flex-direction: column; gap: 14px; display: none; }
+        .results-panel.show { display: flex; }
+
+        .block-result-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            border: 1px solid var(--gray-border);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+
+        .blk-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 20px;
+            background: linear-gradient(90deg, var(--teal-light), #FAFCFC);
+            border-bottom: 1px solid var(--gray-border);
+        }
+
+        .blk-tag {
+            background: var(--teal);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        .blk-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .blk-body {
+            padding: 16px 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+        }
+
+        .blk-stat {
+            text-align: center;
+            padding: 10px 8px;
+            border-right: 1px solid var(--gray-border);
+        }
+
+        .blk-stat:last-child { border-right: none; }
+
+        .blk-stat-val {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 18px;
+            color: var(--teal);
+            display: block;
+        }
+
+        .blk-stat-key {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 3px;
+            display: block;
+        }
+
+        .blk-cost {
+            padding: 12px 20px;
+            border-top: 1px solid var(--gray-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--gray-light);
+        }
+
+        .blk-cost-key { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+        .blk-cost-val { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 17px; color: var(--text); }
+
+        /* Total result card */
+        .total-result-card {
+            background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+            border-radius: var(--radius);
+            padding: 22px;
+            color: white;
+            box-shadow: 0 8px 32px rgba(27,173,168,0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .total-result-card::before {
+            content: '';
+            position: absolute;
+            top: -40px; right: -40px;
+            width: 140px; height: 140px;
+            background: rgba(255,255,255,0.07);
+            border-radius: 50%;
+        }
+
+        .total-result-card::after {
+            content: '';
+            position: absolute;
+            bottom: -60px; left: -20px;
+            width: 180px; height: 180px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 50%;
+        }
+
+        .total-header {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.85;
+            margin-bottom: 16px;
+        }
+
+        .total-rows { display: flex; flex-direction: column; }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            font-size: 14px;
+        }
+
+        .total-row:last-child { border-bottom: none; }
+        .total-row .tk { opacity: 0.75; font-weight: 500; }
+        .total-row .tv { font-weight: 700; font-size: 15px; }
+
+        .total-divider { height: 1px; background: rgba(255,255,255,0.3); margin: 8px 0; }
+
+        .total-final {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding-top: 14px;
+            margin-top: 4px;
+        }
+
+        .total-final .fk {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .total-final .fv {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 28px;
+            letter-spacing: -0.5px;
+        }
+
+        .reserve-badge {
+            display: none;
+            margin-top: 12px;
+            padding: 8px 14px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            opacity: 0.9;
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--text);
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 10px 22px;
+            border-radius: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+            transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+            z-index: 1000;
+            white-space: nowrap;
+        }
+
+        .toast.show { transform: translateX(-50%) translateY(0); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .grid-4 { grid-template-columns: 1fr 1fr; }
+            .blk-body { grid-template-columns: repeat(2,1fr); }
+            .blk-stat:nth-child(2) { border-right: none; }
+            .blk-stat:nth-child(3) { border-right: 1px solid var(--gray-border); }
+            .blk-stat:nth-child(1), .blk-stat:nth-child(2) { border-bottom: 1px solid var(--gray-border); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div style="max-width:820px;margin:0 auto 10px;"><a href="index.html" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#1BADA8;text-decoration:none;font-family:Inter,sans-serif;font-weight:600;">← Назад</a></div>
+        <div class="header">
+    <div class="logo-wrap">
+        <svg class="logo-svg" viewBox="0 0 340 100" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(0,10)">
+                <polygon points="42,6 76,22 42,38 8,22" fill="#1BADA8"/>
+                <polygon points="8,22 42,38 42,70 8,54" fill="#9E9E9E"/>
+                <polygon points="42,38 76,22 76,54 42,70" fill="#1BADA8" opacity="0.85"/>
+                <path d="M55,38 Q68,32 70,44 Q65,50 55,46 Q60,42 63,44" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+            </g>
+            <text x="90" y="68" font-family="Montserrat,sans-serif" font-weight="800" font-size="46" fill="#1BADA8">EtaLon</text>
+            <text x="94" y="88" font-family="Montserrat,sans-serif" font-weight="600" font-size="16" fill="#5C6672">bricks</text>
+        </svg>
+    </div>
+    <div class="subtitle">ПРО‑Калькулятор объекта / Газоблок</div>
+</div>
+
+<div class="wrap">
+
+    <!-- НАРУЖНЫЕ РАЗМЕРЫ -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-icon">
+                <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            </div>
+            <span class="card-title">Наружные размеры дома</span>
+        </div>
+        <div class="card-body">
+
+            <div class="field" style="margin-bottom: 14px;">
+                <label class="fl">Режим расчёта периметра</label>
+                <div class="radio-pills">
+                    <input type="radio" name="wall-calc-type" id="r-rect" value="rect" class="radio-pill" checked onchange="toggleWallCalc()">
+                    <label for="r-rect" class="radio-pill-label">📐 Прямоугольный дом (Д × Ш)</label>
+                    <input type="radio" name="wall-calc-type" id="r-perim" value="perim" class="radio-pill" onchange="toggleWallCalc()">
+                    <label for="r-perim" class="radio-pill-label">🔷 Сложный дом (периметр)</label>
+                </div>
+            </div>
+
+            <div id="rect-inputs" class="grid-2" style="margin-bottom:14px;">
+                <div class="field">
+                    <label class="fl">Длина дома (м)</label>
+                    <input type="text" inputmode="decimal" id="g-length" value="10" min="0" step="any">
+                </div>
+                <div class="field">
+                    <label class="fl">Ширина дома (м)</label>
+                    <input type="text" inputmode="decimal" id="g-width" value="10" min="0" step="any">
+                </div>
+            </div>
+
+            <div id="perim-inputs" style="display:none; margin-bottom:14px;">
+                <div class="field">
+                    <label class="fl">Общая длина всех наружных стен по фундаменту (м)</label>
+                    <input type="text" inputmode="decimal" id="g-perim" value="40" min="0" step="any">
+                    <span class="hint">Калькулятор сам вычтет углы, чтобы не было задвоения объёма.</span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="fl">Толщина наружных стен</label>
+                <select id="g-outer-thick">
+                    <option value="100">100 мм</option>
+                    <option value="150">150 мм</option>
+                    <option value="200">200 мм</option>
+                    <option value="300">300 мм</option>
+                    <option value="400" selected>400 мм</option>
+                </select>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ЭТАЖИ -->
+    <div id="floors-container" style="display: flex; flex-direction: column; gap: 16px;"></div>
+
+    <button class="btn btn-outline" style="align-self:flex-start;" onclick="addFloor()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+        Добавить этаж / Мансарду
+    </button>
+
+    <!-- НАСТРОЙКИ РАСЧЁТА -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.92c.04-.34.07-.68.07-1.08s-.03-.74-.07-1.08l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1.08s.03.74.07 1.08l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.58 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65z"/></svg>
+            </div>
+            <span class="card-title">Цены и параметры расчёта</span>
+        </div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:16px;">
+
+            <div class="grid-4">
+                <div class="field">
+                    <label class="fl">Цена м³ (тг)</label>
+                    <input type="text" inputmode="decimal" id="price-cube" value="26000" min="0">
+                </div>
+                <div class="field">
+                    <label class="fl">Клей (тг/меш.)</label>
+                    <input type="text" inputmode="decimal" id="price-glue" value="1500" min="0">
+                </div>
+                <div class="field">
+                    <label class="fl">Залог поддона (тг)</label>
+                    <input type="text" inputmode="decimal" id="price-pallet" value="3500" min="0">
+                </div>
+                <div class="field">
+                    <label class="fl">Доставка (тг)</label>
+                    <input type="text" inputmode="decimal" id="price-delivery" value="15000" min="0">
+                </div>
+            </div>
+
+            <div class="toggle-group">
+                <label class="toggle-row" onclick="toggleCheck('include-reserve')">
+                    <span class="toggle-label">⚠️ Добавить запас 5% (на подрезку и бой)</span>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="include-reserve" checked onchange="">
+                        <div class="toggle-track"></div>
+                    </div>
+                </label>
+                <label class="toggle-row" onclick="toggleCheck('include-pallet')">
+                    <span class="toggle-label">Учитывать залог за поддоны</span>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="include-pallet" checked onchange="">
+                        <div class="toggle-track"></div>
+                    </div>
+                </label>
+                <label class="toggle-row" onclick="toggleCheck('include-delivery')">
+                    <span class="toggle-label">Учитывать стоимость доставки</span>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="include-delivery" onchange="">
+                        <div class="toggle-track"></div>
+                    </div>
+                </label>
+            </div>
+
+            <button class="btn btn-teal btn-lg" onclick="calculate()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+                РАССЧИТАТЬ СМЕТУ
+            </button>
+
+        </div>
+    </div>
+
+    <!-- РЕЗУЛЬТАТЫ -->
+    <div id="results" class="results-panel">
+
+        <div id="materials-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+        <div class="total-result-card">
+            <div class="total-header">Итоговая смета</div>
+
+            <div class="total-rows">
+                <div class="total-row">
+                    <span class="tk">Клей кладочный (<span id="res-glue-bags">0</span> мешков)</span>
+                    <span class="tv" id="res-glue-cost">—</span>
+                </div>
+                <div class="total-row" id="row-pallet">
+                    <span class="tk">Залог за все поддоны</span>
+                    <span class="tv" id="res-pallet-cost">—</span>
+                </div>
+                <div class="total-row" id="row-delivery">
+                    <span class="tk">Доставка</span>
+                    <span class="tv" id="res-delivery-cost">—</span>
+                </div>
+            </div>
+
+            <div class="total-divider"></div>
+
+            <div class="total-final" style="padding-top:10px; margin-top:0;">
+                <span class="fk" style="opacity:0.75; font-size:13px;">ИТОГО БЕЗ КЛЕЯ</span>
+                <span style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:18px;" id="res-total-no-glue">—</span>
+            </div>
+
+            <div class="total-final">
+                <span class="fk">ИТОГО С КЛЕЕМ</span>
+                <span class="fv" id="res-total-cost">—</span>
+            </div>
+
+            <div class="reserve-badge" id="reserve-badge">✅ Расчёт включает запас +5%</div>
+        </div>
+
+        <button class="btn-wa" onclick="copyForWhatsApp()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/></svg>
+            Скопировать смету для WhatsApp
+        </button>
+
+    </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Смета скопирована!</div>
+
+<script>
+    let floorCount = 0;
+    let finalSmetaData = {};
+
+    const blockData = {
+        "100": { l: 0.6, w: 0.3, h: 0.1,  pcs: 96, name: "600×300×100 мм" },
+        "150": { l: 0.6, w: 0.3, h: 0.15, pcs: 64, name: "600×300×150 мм" },
+        "200": { l: 0.6, w: 0.3, h: 0.2,  pcs: 48, name: "600×300×200 мм" },
+        "300": { l: 0.6, w: 0.3, h: 0.3,  pcs: 32, name: "600×300×300 мм" },
+        "400": { l: 0.6, w: 0.3, h: 0.4,  pcs: 24, name: "600×300×400 мм" }
+    };
+
+    function toggleCheck(id) {
+        const cb = document.getElementById(id);
+        cb.checked = !cb.checked;
+    }
+
+    function toggleWallCalc() {
+        const type = document.querySelector('input[name="wall-calc-type"]:checked').value;
+        document.getElementById('rect-inputs').style.display = type === 'rect' ? 'grid' : 'none';
+        document.getElementById('perim-inputs').style.display = type === 'rect' ? 'none' : 'block';
+    }
+
+    function addFloor() {
+        floorCount++;
+        const floorId = `floor-${Date.now()}`;
+        const isFirst = floorCount === 1;
+        const html = `
+        <div class="floor-card" id="${floorId}">
+            <div class="floor-header">
+                <div class="floor-title">
+                    <span class="floor-badge">ЭТАЖ ${floorCount}</span>
+                    <span class="floor-name">Уровень ${floorCount}</span>
+                </div>
+                ${!isFirst ? `<button class="btn btn-danger btn-sm" onclick="document.getElementById('${floorId}').remove()">✕ Удалить</button>` : ''}
+            </div>
+            <div class="floor-body">
+
+                <div class="field" style="max-width:220px;">
+                    <label class="fl">Высота потолка (м)</label>
+                    <input type="text" inputmode="decimal" class="f-height" value="3" min="0" step="any">
+                </div>
+
+                <div class="sec-div">
+                    <div class="sec-div-line"></div>
+                    <span class="sec-div-label">Внутренние несущие стены</span>
+                    <div class="sec-div-line"></div>
+                </div>
+
+                <div class="grid-2" style="margin-bottom:4px;">
+                    <div class="field">
+                        <label class="fl">Общая длина всех несущих (м)</label>
+                        <input type="text" inputmode="decimal" class="f-inner-len" value="0" min="0" step="any">
+                    </div>
+                    <div class="field">
+                        <label class="fl">Толщина</label>
+                        <select class="f-inner-thick">
+                            <option value="100">100 мм</option>
+                            <option value="150">150 мм</option>
+                            <option value="200" selected>200 мм</option>
+                            <option value="300">300 мм</option>
+                            <option value="400">400 мм</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="sec-div">
+                    <div class="sec-div-line"></div>
+                    <span class="sec-div-label">Межкомнатные перегородки</span>
+                    <div class="sec-div-line"></div>
+                </div>
+
+                <div class="grid-2" style="margin-bottom:4px;">
+                    <div class="field">
+                        <label class="fl">Общая длина перегородок (м)</label>
+                        <input type="text" inputmode="decimal" class="f-part-len" value="0" min="0" step="any">
+                    </div>
+                    <div class="field">
+                        <label class="fl">Толщина</label>
+                        <select class="f-part-thick">
+                            <option value="100" selected>100 мм</option>
+                            <option value="150">150 мм</option>
+                            <option value="200">200 мм</option>
+                            <option value="300">300 мм</option>
+                            <option value="400">400 мм</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="sec-div">
+                    <div class="sec-div-line"></div>
+                    <span class="sec-div-label">Проёмы — вычитаются из объёма</span>
+                    <div class="sec-div-line"></div>
+                </div>
+
+                <div class="floor-btns">
+                    <button class="btn btn-teal btn-sm" onclick="addOpening('${floorId}', 'outer')">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                        В наружной стене
+                    </button>
+                    <button class="btn btn-gray btn-sm" onclick="addOpening('${floorId}', 'inner')">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                        В несущей стене
+                    </button>
+                    <button class="btn btn-sm" style="background:#8A8A8E;color:white;" onclick="addOpening('${floorId}', 'part')">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                        В перегородке
+                    </button>
+                </div>
+
+                <div class="openings-container outer-ops"></div>
+                <div class="openings-container inner-ops"></div>
+                <div class="openings-container part-ops"></div>
+
+            </div>
+        </div>`;
+        document.getElementById('floors-container').insertAdjacentHTML('beforeend', html);
+    }
+
+    function addOpening(floorId, type) {
+        const typeNames  = { outer: 'Наружная стена', inner: 'Несущая стена', part: 'Перегородка' };
+        const typeClass  = { outer: 'op-outer', inner: 'op-inner', part: 'op-part' };
+        const container  = document.querySelector(`#${floorId} .${type}-ops`);
+        const rowId      = `op-${Date.now()}`;
+        const html = `
+        <div class="opening-row" id="${rowId}" data-type="${type}">
+            <div class="op-inputs">
+                <div class="opening-type-tag ${typeClass[type]}">${typeNames[type]}</div>
+                <div class="op-inputs-row">
+                    <input type="text" inputmode="decimal" class="op-w" placeholder="Ширина (м)" step="any">
+                    <input type="text" inputmode="decimal" class="op-h" placeholder="Высота (м)" step="any">
+                </div>
+            </div>
+            <div class="op-qty-wrap">
+                <label class="fl" style="font-size:10px;">Кол-во</label>
+                <input type="text" inputmode="decimal" class="op-qty" value="1" min="1">
+            </div>
+            <button class="btn btn-danger btn-sm" style="align-self:flex-end;" onclick="document.getElementById('${rowId}').remove()">✕</button>
+        </div>`;
+        container.insertAdjacentHTML('beforeend', html);
+    }
+
+    function formatNum(n) { return Number(n.toFixed(3)); }
+    function formatMon(n) { return Math.round(n).toLocaleString('ru-RU') + " тг"; }
+
+    function calculate() {
+        const wallCalcType  = document.querySelector('input[name="wall-calc-type"]:checked').value;
+        const L             = parseFloat(document.getElementById('g-length').value) || 0;
+        const W             = parseFloat(document.getElementById('g-width').value) || 0;
+        const customPerim   = parseFloat(document.getElementById('g-perim').value) || 0;
+        const outThickStr   = document.getElementById('g-outer-thick').value;
+        const tOut          = parseFloat(outThickStr) / 1000;
+
+        const priceCube     = parseFloat(document.getElementById('price-cube').value) || 0;
+        const priceGlue     = parseFloat(document.getElementById('price-glue').value) || 0;
+        const pricePallet   = parseFloat(document.getElementById('price-pallet').value) || 0;
+        const priceDelivery = parseFloat(document.getElementById('price-delivery').value) || 0;
+
+        const isReserve     = document.getElementById('include-reserve').checked;
+        const isPallet      = document.getElementById('include-pallet').checked;
+        const isDelivery    = document.getElementById('include-delivery').checked;
+
+        let volumes = {};
+
+        const floors = document.querySelectorAll('.floor-card');
+
+        floors.forEach(floor => {
+            const H = parseFloat(floor.querySelector('.f-height').value) || 0;
+
+            let accuratePerimeter = 0;
+            if (wallCalcType === 'rect') {
+                accuratePerimeter = (L * 2) + ((W - (tOut * 2)) * 2);
+            } else {
+                accuratePerimeter = customPerim - (tOut * 4);
+                if (accuratePerimeter < 0) accuratePerimeter = 0;
+            }
+
+            let outerVol = accuratePerimeter * H * tOut;
+
+            const inLen     = parseFloat(floor.querySelector('.f-inner-len').value) || 0;
+            const inThickStr = floor.querySelector('.f-inner-thick').value;
+            const tIn       = parseFloat(inThickStr) / 1000;
+            let innerVol    = inLen * H * tIn;
+
+            const pLen      = parseFloat(floor.querySelector('.f-part-len').value) || 0;
+            const pThickStr = floor.querySelector('.f-part-thick').value;
+            const tPart     = parseFloat(pThickStr) / 1000;
+            let partVol     = pLen * H * tPart;
+
+            floor.querySelectorAll('.opening-row').forEach(op => {
+                const type = op.dataset.type;
+                const w    = parseFloat(op.querySelector('.op-w').value) || 0;
+                const h    = parseFloat(op.querySelector('.op-h').value) || 0;
+                const qty  = parseInt(op.querySelector('.op-qty').value) || 0;
+                const area = w * h * qty;
+                if (type === 'outer') outerVol -= (area * tOut);
+                if (type === 'inner') innerVol -= (area * tIn);
+                if (type === 'part')  partVol  -= (area * tPart);
+            });
+
+            if (outerVol > 0) volumes[outThickStr] = (volumes[outThickStr] || 0) + outerVol;
+            if (innerVol > 0) volumes[inThickStr]  = (volumes[inThickStr]  || 0) + innerVol;
+            if (partVol  > 0) volumes[pThickStr]   = (volumes[pThickStr]   || 0) + partVol;
+        });
+
+        let totalBlocksCost  = 0;
+        let totalPalletsCount = 0;
+        let totalVolumeAll   = 0;
+        let htmlList         = '';
+
+        finalSmetaData = { blocks: [], totalCost: 0, totalCostNoGlue: 0, glueBags: 0, glueCost: 0, palletCost: 0, deliveryCost: 0, isReserve };
+
+        for (let thick in volumes) {
+            let pureVol     = Math.max(0, volumes[thick]);
+            const data      = blockData[thick];
+            const volPerPiece = data.l * data.w * data.h;
+
+            let exactPieces = pureVol / volPerPiece;
+            if (isReserve) exactPieces = exactPieces * 1.05;
+            exactPieces     = Math.ceil(exactPieces);
+
+            let actualVol   = exactPieces * volPerPiece;
+            totalVolumeAll  += actualVol;
+
+            const fullPallets = Math.floor(exactPieces / data.pcs);
+            const loose       = exactPieces - (fullPallets * data.pcs);
+            const cost        = exactPieces * volPerPiece * priceCube;
+
+            totalBlocksCost  += cost;
+            totalPalletsCount += fullPallets;
+
+            finalSmetaData.blocks.push({ name: data.name, vol: actualVol, pcs: exactPieces, pallets: fullPallets, loose, cost });
+
+            htmlList += `
+            <div class="block-result-card">
+                <div class="blk-header">
+                    <span class="blk-tag">БЛОК</span>
+                    <span class="blk-title">${data.name}</span>
+                </div>
+                <div class="blk-body">
+                    <div class="blk-stat">
+                        <span class="blk-stat-val">${formatNum(actualVol)}</span>
+                        <span class="blk-stat-key">м³ к отгрузке</span>
+                    </div>
+                    <div class="blk-stat">
+                        <span class="blk-stat-val">${exactPieces}</span>
+                        <span class="blk-stat-key">штук</span>
+                    </div>
+                    <div class="blk-stat">
+                        <span class="blk-stat-val">${fullPallets}</span>
+                        <span class="blk-stat-key">поддонов</span>
+                    </div>
+                    <div class="blk-stat">
+                        <span class="blk-stat-val">${loose}</span>
+                        <span class="blk-stat-key">россыпью</span>
+                    </div>
+                </div>
+                <div class="blk-cost">
+                    <span class="blk-cost-key">Стоимость позиции</span>
+                    <span class="blk-cost-val">${formatMon(cost)}</span>
+                </div>
+            </div>`;
+        }
+
+        if (totalVolumeAll === 0) {
+            document.getElementById('results').classList.remove('show');
+            alert("Нет данных для расчёта. Проверьте размеры стен.");
+            return;
+        }
+
+        const glueBagsCount     = Math.ceil(totalVolumeAll);
+        const totalGlueCost     = glueBagsCount * priceGlue;
+        const totalPalletCost   = isPallet  ? (totalPalletsCount * pricePallet) : 0;
+        const totalDeliveryCost = isDelivery ? priceDelivery : 0;
+
+        const finalTotalNoGlue  = totalBlocksCost + totalPalletCost + totalDeliveryCost;
+        const finalTotalWithGlue = finalTotalNoGlue + totalGlueCost;
+
+        finalSmetaData.glueBags     = glueBagsCount;
+        finalSmetaData.glueCost     = totalGlueCost;
+        finalSmetaData.palletCost   = totalPalletCost;
+        finalSmetaData.deliveryCost = totalDeliveryCost;
+        finalSmetaData.totalCostNoGlue = finalTotalNoGlue;
+        finalSmetaData.totalCost    = finalTotalWithGlue;
+
+        document.getElementById('materials-list').innerHTML = htmlList;
+        document.getElementById('res-glue-bags').textContent   = glueBagsCount + " шт";
+        document.getElementById('res-glue-cost').textContent   = formatMon(totalGlueCost);
+
+        document.getElementById('row-pallet').style.display   = isPallet   ? 'flex' : 'none';
+        document.getElementById('res-pallet-cost').textContent = formatMon(totalPalletCost);
+
+        document.getElementById('row-delivery').style.display    = isDelivery ? 'flex' : 'none';
+        document.getElementById('res-delivery-cost').textContent = formatMon(totalDeliveryCost);
+
+        document.getElementById('res-total-no-glue').textContent = formatMon(finalTotalNoGlue);
+        document.getElementById('res-total-cost').textContent    = formatMon(finalTotalWithGlue);
+
+        document.getElementById('reserve-badge').style.display = isReserve ? 'block' : 'none';
+
+        const results = document.getElementById('results');
+        results.classList.add('show');
+        setTimeout(() => results.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+    }
+
+    function copyForWhatsApp() {
+        if (!finalSmetaData.blocks || finalSmetaData.blocks.length === 0) return;
+
+        let text = "🏢 *СМЕТА НА ГАЗОБЛОК | EtaLon Bricks*\n";
+        text += "━━━━━━━━━━━━━━━━━━━━\n";
+        if (finalSmetaData.isReserve) {
+            text += "✅ *РАСЧЁТ С ЗАПАСОМ +5%*\n";
+            text += "━━━━━━━━━━━━━━━━━━━━\n";
+        }
+
+        finalSmetaData.blocks.forEach(b => {
+            text += `🧱 *Блок ${b.name}*\n`;
+            text += `Объём: ${formatNum(b.vol)} м³ | Кол-во: ${b.pcs} шт\n`;
+            text += `Поддонов: ${b.pallets} + россыпью: ${b.loose} шт\n`;
+            text += `Сумма: ${formatMon(b.cost)}\n\n`;
+        });
+
+        text += "━━━━━━━━━━━━━━━━━━━━\n";
+        text += "📦 *Дополнительно:*\n";
+        text += `Клей (${finalSmetaData.glueBags} меш.): ${formatMon(finalSmetaData.glueCost)}\n`;
+        if (finalSmetaData.palletCost > 0) text += `Залог за поддоны: ${formatMon(finalSmetaData.palletCost)}\n`;
+        if (finalSmetaData.deliveryCost > 0) text += `Доставка: ${formatMon(finalSmetaData.deliveryCost)}\n`;
+
+        text += "━━━━━━━━━━━━━━━━━━━━\n";
+        text += `❗ *ИТОГО (БЕЗ КЛЕЯ): ${formatMon(finalSmetaData.totalCostNoGlue)}*\n`;
+        text += `🔥 *ИТОГО (С КЛЕЕМ): ${formatMon(finalSmetaData.totalCost)}*\n`;
+        text += "━━━━━━━━━━━━━━━━━━━━\n";
+        text += "Ждём вас! EtaLon Bricks 🧱";
+
+        navigator.clipboard.writeText(text).then(() => {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }).catch(() => alert('Не удалось скопировать. Попробуйте ещё раз.'));
+    }
+
+    window.onload = function () {
+        toggleWallCalc();
+        addFloor();
+    };
+</script>
+
+</body>
+</html>

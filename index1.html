@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="EtaLon">
+    <meta name="theme-color" content="#1BADA8">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon.png">
+    <title>EtaLon Bricks — Калькуляторы</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --teal:#1BADA8; --teal-dark:#158F8B; --teal-light:#E6F7F6;
+            --gray-border:#DDE2E8; --text:#1A2332; --text-muted:#7A8799;
+            --white:#FFFFFF; --shadow:0 4px 24px rgba(27,173,168,0.12);
+            --shadow-card:0 2px 16px rgba(0,0,0,0.07); --radius:18px;
+        }
+        * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+        body {
+            font-family:'Inter',sans-serif;
+            background:linear-gradient(135deg,#EBF8F7 0%,#F5F7FA 50%,#EBF1F8 100%);
+            min-height:100vh; display:flex; flex-direction:column;
+            align-items:center; justify-content:center; padding:40px 20px 56px; color:var(--text);
+        }
+        .logo-wrap {
+            background:var(--white); border-radius:var(--radius);
+            padding:22px 40px; box-shadow:var(--shadow);
+            border:1px solid var(--gray-border); margin-bottom:14px;
+        }
+        .logo-img { display:block; height:60px; width:auto; object-fit:contain; }
+        .brand-tag {
+            font-family:'Montserrat',sans-serif; font-weight:600; font-size:12px;
+            letter-spacing:0.14em; text-transform:uppercase; color:var(--teal);
+            background:var(--teal-light); padding:5px 18px; border-radius:20px; margin-bottom:44px;
+        }
+        .main-title {
+            font-family:'Montserrat',sans-serif; font-weight:800; font-size:22px;
+            color:var(--text); text-align:center; margin-bottom:6px; letter-spacing:-0.01em;
+        }
+        .main-sub { font-size:14px; color:var(--text-muted); text-align:center; margin-bottom:32px; }
+        .cards { display:flex; flex-direction:column; gap:14px; width:100%; max-width:400px; }
+        .calc-card {
+            background:var(--white); border-radius:var(--radius);
+            border:1.5px solid var(--gray-border); box-shadow:var(--shadow-card);
+            padding:22px 22px 20px; text-decoration:none; color:var(--text);
+            display:flex; align-items:center; gap:16px;
+            transition:box-shadow 0.2s,transform 0.15s,border-color 0.2s;
+        }
+        .calc-card:active { transform:scale(0.97); }
+        .calc-card:hover { border-color:var(--teal); box-shadow:0 6px 28px rgba(27,173,168,0.16); }
+        .calc-card.primary {
+            background:linear-gradient(135deg,#1BADA8 0%,#158F8B 100%);
+            border-color:transparent; color:white;
+            box-shadow:0 6px 24px rgba(27,173,168,0.38);
+        }
+        .calc-card.primary:hover { box-shadow:0 10px 32px rgba(27,173,168,0.48); }
+        .card-ico {
+            width:54px; height:54px; border-radius:14px; background:var(--teal-light);
+            display:flex; align-items:center; justify-content:center; flex-shrink:0;
+        }
+        .calc-card.primary .card-ico { background:rgba(255,255,255,0.2); }
+        .card-ico svg { width:28px; height:28px; }
+        .card-text { flex:1; min-width:0; }
+        .card-name { font-family:'Montserrat',sans-serif; font-weight:700; font-size:16px; margin-bottom:4px; }
+        .card-desc { font-size:12.5px; color:var(--text-muted); line-height:1.45; }
+        .calc-card.primary .card-desc { color:rgba(255,255,255,0.72); }
+        .arrow { flex-shrink:0; opacity:0.4; }
+        .calc-card.primary .arrow { opacity:0.75; }
+        .or-divider {
+            display:flex; align-items:center; gap:10px;
+            color:var(--text-muted); font-size:12px; font-weight:600; letter-spacing:0.06em;
+        }
+        .or-divider::before,.or-divider::after { content:''; flex:1; height:1px; background:var(--gray-border); }
+        .footer { margin-top:40px; font-size:12px; color:var(--text-muted); text-align:center; line-height:1.8; }
+        .offline-badge { display:none; font-size:11px; color:var(--teal); font-weight:600; }
+    </style>
+</head>
+<body>
+
+    <div class="logo-wrap">
+        <img class="logo-img" src="logo.png" alt="EtaLon Bricks">
+    </div>
+
+    <div class="brand-tag">Инструменты расчёта</div>
+    <div class="main-title">Выберите калькулятор</div>
+    <div class="main-sub">Точный расчёт за несколько секунд</div>
+
+    <div class="cards">
+
+        <a class="calc-card primary" href="calc.html">
+            <div class="card-ico">
+                <svg viewBox="0 0 28 28" fill="none">
+                    <rect x="2" y="2" width="10" height="10" rx="2.5" fill="white"/>
+                    <rect x="16" y="2" width="10" height="10" rx="2.5" fill="white" opacity="0.55"/>
+                    <rect x="2" y="16" width="10" height="10" rx="2.5" fill="white" opacity="0.55"/>
+                    <rect x="16" y="16" width="10" height="10" rx="2.5" fill="white"/>
+                </svg>
+            </div>
+            <div class="card-text">
+                <div class="card-name">Быстрый расчёт</div>
+                <div class="card-desc">Цена по количеству блоков или объёму. Для менеджеров.</div>
+            </div>
+            <div class="arrow">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M7 4l6 6-6 6" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+        </a>
+
+        <div class="or-divider">ИЛИ</div>
+
+        <a class="calc-card" href="calc-pro.html">
+            <div class="card-ico">
+                <svg viewBox="0 0 28 28" fill="none">
+                    <path d="M3 25V11L14 3L25 11V25" stroke="#1BADA8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="9" y="16" width="10" height="9" rx="1.5" stroke="#1BADA8" stroke-width="2"/>
+                    <path d="M9 10.5h3M16 10.5h3" stroke="#1BADA8" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="card-text">
+                <div class="card-name">Расчёт объекта</div>
+                <div class="card-desc">Полная смета по этажам, стенам и проёмам. Для проектов.</div>
+            </div>
+            <div class="arrow">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M7 4l6 6-6 6" stroke="#1BADA8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+        </a>
+
+    </div>
+
+    <div class="footer">
+        EtaLon Bricks © 2025
+        <br>
+        <span class="offline-badge" id="offlineBadge">✓ Работает без интернета</span>
+    </div>
+
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+            navigator.serviceWorker.register('./sw.js', {scope: './'}).then(function() {
+                document.getElementById('offlineBadge').style.display = 'inline';
+            });
+        });
+    }
+</script>
+</body>
+</html>
